@@ -23,20 +23,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
 :root {
-  --page-bg: #F5F1E9;
-  --paper: #FFFCF6;
-  --paper-strong: #FFFDF9;
-  --paper-subtle: #EBE8DD;
-  --ink: #263A32;
-  --ink-soft: #58645A;
-  --line: #D7D6C7;
-  --line-strong: #9B9F89;
-  --accent: #34644B;
-  --accent-soft: #E3EAD9;
-  --accent-warm: #B75336;
-  --dark-surface: #2D493D;
-  --olive: #7A8059;
-  --slate: #52665E;
+  --page-bg: #F2F1ED;
+  --paper: #FAF9F6;
+  --paper-strong: #FFFFFF;
+  --paper-subtle: #E6E5DF;
+  --ink: #20211F;
+  --ink-soft: #61635C;
+  --line: #D1D1C8;
+  --line-strong: #96988D;
+  --accent: #BF3C20;
+  --accent-soft: #F3E4DD;
+  --accent-warm: #BF3C20;
+  --dark-surface: #252823;
+  --olive: #747B62;
+  --slate: #61635C;
   --radius-lg: 24px;
   --radius-md: 16px;
   --radius-sm: 10px;
@@ -2284,7 +2284,7 @@ body { -webkit-font-smoothing: antialiased; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(245, 241, 233, 0.92);
+  background: rgba(242, 241, 237, 0.94);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -2574,97 +2574,123 @@ h2 { font-weight: 700; }
   .case-jump__link, .contact-cta__button, .prototype-toggle, .case-tab { transition: none; }
 }
 
-/* Personal notebook: warm paper, botanical green, terracotta details. */
-body { background: var(--page-bg); }
-.site-header { border-bottom-color: var(--line); }
-.site-mark { text-transform: none; font-size: 1.05rem; font-weight: 700; }
-h1, .section-heading h2, .case-jump__intro h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.045em;
-}
-h1 { max-width: 12ch; font-size: clamp(3rem, 5.8vw, 5.5rem); line-height: 1.04; }
-.hero { gap: 52px; }
-.hero__copy { padding-top: 32px; }
-.hero__copy > .eyebrow { color: var(--accent-warm); }
-.eyebrow {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
-  letter-spacing: 0.07em;
-  font-size: 0.72rem;
-}
-.hero__copy > .eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 22px;
-  height: 2px;
-  background: var(--accent-warm);
-  vertical-align: middle;
-  margin-right: 10px;
-}
-.profile-photo {
-  padding: 10px 10px 22px;
-  background: var(--paper-strong);
-  border: 1px solid var(--line);
-  box-shadow: 3px 6px 0 #E3DECE;
-  transform: rotate(1.5deg);
-}
-.profile-photo__frame { border: 0; border-radius: 3px; }
-.profile-photo img { width: 100%; height: auto; aspect-ratio: 1; object-position: center; }
-.profile-card {
-  border: 0;
-  border-left: 3px solid var(--accent-warm);
-  border-radius: 0 14px 14px 0;
-  background: #E5EAD9;
-  color: var(--ink);
-  box-shadow: none;
-  padding: 24px;
-}
-.profile-card__label { color: #85432E; }
-.profile-card__list { color: #435343; }
-.profile-card__list li::marker { color: var(--accent-warm); }
-.profile-card h2 { font-size: 1.3rem; }
-.summary-band { gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.summary-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+
+/* Field notes: a typographic portfolio with the structure of an engineering index. */
+::selection { color: white; background: var(--accent); }
+.site-header { border-bottom: 1px solid var(--ink); backdrop-filter: blur(12px); }
+.site-header__inner { min-height: 76px; }
+.site-mark { font-size: 0.95rem; text-transform: none; letter-spacing: -0.035em; font-weight: 800; }
+.site-mark::before { content: "J / v S"; font-family: var(--font-mono); color: var(--accent); margin-right: 24px; font-size: 0.8rem; letter-spacing: -0.04em; }
+.site-nav a { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; }
+.site-nav a.is-current { text-decoration: underline; text-underline-offset: 7px; }
+.hero { grid-template-columns: minmax(0, 1.65fr) minmax(260px, .75fr); gap: 48px; padding: 64px 0 56px; position: relative; }
+.hero__copy { padding-top: 0; }
+.hero .eyebrow { margin-bottom: 32px; }
+.eyebrow { border: 0; padding: 0; background: transparent; border-radius: 0; font-size: 0.67rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+h1 { font-family: var(--font-heading); font-weight: 800; font-size: clamp(3.2rem, 6.3vw, 6.1rem); line-height: .98; letter-spacing: -.075em; max-width: none; margin-bottom: 36px; text-wrap: initial; }
+h1 > span { display: block; }
+h1 > span:first-child { font-family: var(--font-mono); font-size: .255em; font-weight: 500; letter-spacing: -.04em; margin-bottom: 14px; line-height: 1.5; }
+h1 > span:nth-child(2) { color: var(--ink-soft); }
+.hero-period { color: var(--accent); }
+.hero__lead { font-size: .94rem; line-height: 1.85; max-width: 57ch; margin-bottom: 16px; }
+.hero__panel { padding-top: 32px; max-width: 320px; gap: 28px; }
+.profile-photo { position: relative; width: 100%; padding: 0; background: none; border: 0; box-shadow: none; transform: none; }
+.profile-photo::after { content: "JORN VAN SCHAGEN / PORTFOLIO"; display: block; margin-top: 9px; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .03em; color: var(--ink-soft); }
+.profile-photo__frame { border: 0; border-radius: 0; }
+.profile-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center; }
+.profile-card { background: transparent; color: var(--ink); padding: 20px 0 0; border: 0; border-top: 2px solid var(--ink); border-radius: 0; box-shadow: none; }
+.profile-card__label { color: var(--accent); font-size: .62rem; }
+.profile-card h2 { font-size: 1.05rem; line-height: 1.4; letter-spacing: -.035em; margin-bottom: 14px; }
+.profile-card__list { color: var(--ink-soft); font-size: .77rem; line-height: 1.6; padding-left: 15px; }
+.profile-card__list li + li { margin-top: 8px; }
+.profile-card__list li::marker { color: var(--accent); }
+h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -.045em; }
+.section-heading h2, .case-jump__intro h2 { font-size: clamp(1.8rem, 3.2vw, 3rem); max-width: 25ch; }
+.summary-band { gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); margin-bottom: 72px; }
+.summary-card { background: transparent; padding: 22px 24px; border: 0; border-radius: 0; box-shadow: none; }
+.summary-card:first-child { padding-left: 0; }
 .summary-card + .summary-card { border-left: 1px solid var(--line); }
-.summary-card__label { color: var(--accent-warm); }
-.case-jump__link { border-radius: 6px; background: transparent; }
-.case-jump__link span { color: var(--accent-warm); }
-.case-jump__link:hover, .case-jump__link.is-current { background: #E5EAD9; border-color: var(--accent); }
-.strength-card { border: 0; border-top: 2px solid #8B9A76; border-radius: 0; background: transparent; box-shadow: none; padding: 24px 12px 24px 0; }
-.strength-card:nth-child(even) { border-top-color: #C68B70; }
-.strength-grid { column-gap: 36px; }
-.focus-panel { background: #ECE9DB; border: 0; border-radius: 8px; }
-.focus-tags span { background: transparent; border-color: #BCBEAB; font-family: var(--font-body); font-size: 0.85rem; border-radius: 4px; }
-.case-study { border-radius: 12px; box-shadow: 0 3px 0 #E9E4D7; }
-.case-study__meta { color: var(--accent-warm); }
-.case-study__visual { background: #ECEEE4; box-shadow: none; border-color: #D7DCCB; }
-.case-tab { font-family: var(--font-body); font-weight: 500; font-size: 0.85rem; }
-.case-tab.is-active { background: var(--accent); border-color: var(--accent); }
-.contact-cta__button { border-radius: 6px; }
-.contact-cta__button:hover { background: #F1DECE; border-color: var(--accent-warm); }
-.contact-panel { background: #E5EAD9; border: 0; border-radius: 8px; }
-#credentials .strength-card { padding: 24px; background: #EEEBDD; border-top-color: #9B9F79; }
-#credentials .strength-card:nth-child(2), #credentials .strength-card:nth-child(3) { background: #E5EAD9; }
-#credentials .strength-card h3 { font-size: 1.12rem; }
+.summary-card__label { font-size: .61rem; color: var(--accent); }
+.summary-card strong { font-family: var(--font-heading); font-size: 1rem; letter-spacing: -.035em; font-weight: 600; }
+.summary-card span { font-size: .78rem; line-height: 1.7; }
+.case-jump, .strengths, .work, .contact { border-top: 1px solid var(--ink); padding-top: 24px; margin-bottom: 88px; }
+.section-heading { grid-template-columns: 170px minmax(0, 1fr); align-items: baseline; margin-bottom: 40px; gap: 24px; }
+.section-heading .eyebrow { margin: 0; }
+.case-jump__intro { grid-template-columns: 170px minmax(0, 1fr); gap: 24px; align-items: baseline; }
+.case-jump__intro .contact-cta { grid-column: 2; margin-top: 0; }
+.case-jump__links { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; margin-top: 20px; }
+.case-jump__link { display: flex; align-items: baseline; gap: 16px; padding: 18px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; }
+.case-jump__link span { font-size: .65rem; color: var(--accent); }
+.case-jump__link strong { font-size: .88rem; font-weight: 500; }
+.case-jump__link:hover, .case-jump__link.is-current { background: transparent; border-color: var(--accent); color: var(--accent); box-shadow: none; transform: translateX(4px); }
+.contact-cta__button { background: var(--ink); color: white; border: 1px solid var(--ink); border-radius: 0; font-size: .77rem; padding: 10px 14px; min-height: 40px; letter-spacing: 0; }
+.contact-cta__button--ghost { color: var(--ink); background: transparent; border-color: var(--line-strong); }
+.contact-cta__button:hover { color: white; background: var(--accent); border-color: var(--accent); box-shadow: none; transform: none; }
+.strength-grid { gap: 0 36px; }
+.strength-card { padding: 26px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; }
+.strength-card h3 { font-size: 1.2rem; line-height: 1.35; }
+.strength-card p { font-size: .9rem; line-height: 1.8; }
+.focus-panel { background: transparent; border: 0; border-top: 1px dashed var(--line-strong); padding: 24px 0 0; border-radius: 0; grid-template-columns: 1fr 1.5fr; gap: 36px; }
+.focus-panel h3 { font-size: 1rem; line-height: 1.4; }
+.focus-tags { gap: 6px 16px; align-content: start; }
+.focus-tags span { border: 0; border-radius: 0; padding: 0; background: transparent; font-size: .7rem; }
+.focus-tags span::before { content: "+ "; color: var(--accent); }
+.work { counter-reset: project; }
+.case-study { counter-increment: project; position: relative; padding: 38px 0; margin-top: 48px; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; box-shadow: none; background: transparent; }
+.case-study::before { content: counter(project, decimal-leading-zero); display: block; font-family: var(--font-mono); color: var(--accent); font-size: .75rem; margin-bottom: 20px; }
+.case-study__heading { grid-template-columns: 1.2fr 1fr; gap: 40px; margin-bottom: 32px; }
+.case-study__heading h3 { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.13; max-width: 24ch; }
+.case-study__meta { color: var(--ink-soft); font-size: .63rem; }
+.case-study__detail { font-size: .8rem; line-height: 1.7; max-width: 65ch; }
+.case-study__summary { font-size: .94rem; line-height: 1.8; border-left: 2px solid var(--accent); padding-left: 22px; }
+.case-study__layout { gap: 32px; }
+.case-tab { border: 0; border-bottom: 2px solid transparent; background: transparent; border-radius: 0; padding: 10px 0; margin-right: 16px; font-family: var(--font-body); font-size: .8rem; }
+.case-tab.is-active { color: var(--accent); background: transparent; border-color: var(--accent); }
+.case-tab:hover { color: var(--accent); }
+.case-panel { font-size: .9rem; line-height: 1.8; }
+.case-study__visual { background: #E8E9E3; border: 1px solid #D4D6CB; border-radius: 6px; padding: 12px; box-shadow: none; }
+.case-canvas, .prototype-embed { background: var(--paper); border-radius: 6px; padding: 20px; }
+#credentials .strength-grid { grid-template-columns: 1fr; }
+#credentials .strength-card { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 24px 0; background: transparent; }
+#credentials .strength-card h3 { font-size: 1.05rem; margin: 0; }
+#credentials .strength-card p { font-size: .84rem; }
+.contact .section-heading { display: block; }
+.contact .section-heading h2 { font-size: clamp(2rem, 4vw, 4rem); margin: 24px 0; max-width: 22ch; }
+.contact-panel { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 24px 0; }
+.contact-panel__item span { font-family: var(--font-mono); font-size: .65rem; text-transform: uppercase; }
+.contact-panel__item strong { font-weight: 500; font-size: .9rem; }
 .forklift-track__progress { background: #D38B2D; }
 @media (max-width: 980px) {
-  .hero { gap: 32px; }
-  .summary-card:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
-  .summary-card:nth-child(4) { border-top: 1px solid var(--line); }
+  .hero { grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; }
+  .hero__panel { display: grid; grid-template-columns: 1fr; padding-top: 24px; }
+  h1 { font-size: clamp(3rem, 7vw, 4.7rem); }
+  .summary-card:nth-child(3) { border-left: 0; }
+  .summary-card:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .summary-card:first-child { padding-left: 24px; }
+  .section-heading, .case-jump__intro { grid-template-columns: 120px minmax(0, 1fr); }
+  .case-jump__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-study__heading, .focus-panel { grid-template-columns: 1fr; gap: 24px; }
 }
 @media (max-width: 720px) {
-  .hero { gap: 28px; }
-  .hero__copy { padding-top: 0; }
-  h1 { font-size: clamp(2.7rem, 10vw, 4rem); }
-  .profile-photo { transform: none; }
-  .profile-photo img { height: auto; }
+  .site-mark::before { margin-right: 12px; }
+  .site-header__inner { min-height: 80px; }
+  .hero { grid-template-columns: 1fr; padding: 36px 0; gap: 32px; }
+  h1 { font-size: clamp(3.2rem, 13vw, 5rem); }
+  .hero__panel { max-width: none; padding-top: 0; gap: 24px; }
+  .profile-photo { max-width: 280px; }
   .summary-card + .summary-card { border-left: 0; border-top: 1px solid var(--line); }
-  .strength-card { padding: 20px 0; }
-  .strength-grid { gap: 20px; }
+  .summary-card, .summary-card:first-child { padding: 20px 0; }
+  .section-heading, .case-jump__intro { grid-template-columns: 1fr; gap: 16px; }
+  .case-jump__intro .contact-cta { grid-column: 1; }
+  .case-jump__links { grid-template-columns: 1fr; margin-top: 8px; }
+  .case-jump, .strengths, .work, .contact { margin-bottom: 56px; }
+  .case-study { padding: 24px 0; margin-top: 24px; }
+  .case-study__layout { gap: 20px; }
+  .case-study__visual { padding: 8px; }
+  .case-canvas, .prototype-embed { padding: 12px; }
+  #credentials .strength-card { grid-template-columns: 1fr; gap: 12px; }
 }
+@media (prefers-reduced-motion: reduce) { .case-jump__link:hover { transform: none; } }
 
 </style>
 </head>
@@ -2686,9 +2712,9 @@ h1 { max-width: 12ch; font-size: clamp(3rem, 5.8vw, 5.5rem); line-height: 1.04; 
     <section class="hero" id="top">
       <div class="hero__copy">
         <p class="eyebrow">SUPPLY CHAIN ANALYTICS &amp; BI SYSTEMS</p>
-        <h1>From operational data to tools people use.</h1>
+        <h1><span>From operational data</span> <span>to tools</span> <span>people use<span class="hero-period">.</span></span></h1>
         <p class="hero__lead">I am Jorn van Schagen. I sit at the intersection of supply chain operations and technical problem-solving&mdash;turning messy operational data into practical BI tools, automated workflows, and analytical models that teams actually adopt.</p>
-        <p class="hero__lead">Through my studies in International Business - Supply Chain Management at HAN University of Applied Sciences, my minor in Data Driven Decision Making, and my internship within Supplier Operations at ASML, I focus on bridging daily operational reality with hands-on building across Databricks, Power BI, Python, and applied AI.</p>
+        <p class="hero__lead">Through my studies in International Business - Supply Chain Management at HAN University of Applied Sciences, my minor in Data Driven Decision Making, and my internship within Supplier Operations, I focus on bridging daily operational reality with hands-on building across Databricks, Power BI, Python, and applied AI.</p>
       </div>
 
       <aside class="hero__panel">
@@ -2738,7 +2764,7 @@ h1 { max-width: 12ch; font-size: clamp(3rem, 5.8vw, 5.5rem); line-height: 1.04; 
       <div class="case-jump__intro">
         <p class="eyebrow">Quick access</p>
         <h2>Jump straight to a case</h2>
-        <div class="contact-cta"><a class="contact-cta__button contact-cta__button--ghost" href="#case-asml">ASML RISE operational BI</a><a class="contact-cta__button contact-cta__button--ghost" href="#case-simulation">Python supply chain simulation</a></div>
+        <div class="contact-cta"><a class="contact-cta__button contact-cta__button--ghost" href="#case-operations">Supplier operations BI</a><a class="contact-cta__button contact-cta__button--ghost" href="#case-simulation">Python supply chain simulation</a></div>
       </div>
       <div class="case-jump__links" aria-label="Case shortcuts">
         <a class="case-jump__link" href="#case-01"><span>01</span><strong>Intralogistics</strong></a>
@@ -3843,11 +3869,11 @@ h1 { max-width: 12ch; font-size: clamp(3rem, 5.8vw, 5.5rem); line-height: 1.04; 
           </div>
         </div>
       </section>
-      <section class="case-study" data-case id="case-asml">
+      <section class="case-study" data-case id="case-operations">
         <div class="case-study__heading">
           <div>
-            <p class="case-study__meta">ASML RISE / Supplier Operations</p>
-            <h3>ASML RISE Operational BI &amp; Workflow Tool</h3>
+            <p class="case-study__meta">Supplier Operations / Workflow engineering</p>
+            <h3>Operational BI &amp; Workflow Tool</h3>
             <p class="case-study__detail"><strong>Status:</strong> Deployed in production and scaling to other Supplier Operations teams.</p>
           </div>
           <p class="case-study__summary">A dashboard that helps teams identify tickets needing attention, reducing repetitive daily checks and making follow-up easier to prioritise.</p>
